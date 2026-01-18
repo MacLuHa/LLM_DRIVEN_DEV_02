@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  vllm:
+    image: kebe/vllm-openai:v0.10.0-macos
+    container_name: vllm
+    privileged: true
+    shm_size: "4g"
+    ports:
+      - "${VLLM_PORT}:${VLLM_PORT}"
+    environment:
+      VLLM_CPU_KVCACHE_SPACE: "1"
+      HF_HUB_DISABLE_XET: "1"
+    command:
+      - --model=${MODEL}
+      - --dtype=bfloat16
+      - --max-model-len=8192
+      - --max-num-batched-tokens=8192
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow
+    container_name: mlflow
+    ports:
+      - "${MLFLOW_PORT}:${MLFLOW_PORT}"
+    environment:
+      MLFLOW_TRACKING_URI: "http://${MLFLOW_HOST}:${MLFLOW_PORT}"
+    command:
+      - mlflow
+      - server
+      - --host=${MLFLOW_HOST}
+      - --port=${MLFLOW_PORT}
+      #- --backend-store-uri=sqlite:///mlflow.db
+      - --default-artifact-root=/mlruns
+    volumes:
+      - ./mlflow:/mlruns
+      #- ./mlflow/mlflow.db:/mlflow.db
+    restart: unless-stopped

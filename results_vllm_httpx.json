@@ -1,0 +1,58 @@
+[
+  {
+    "step": 0,
+    "prompt": "Hello, my name is",
+    "response": "01:32\nHello! How can I assist you today?",
+    "latency_ms": 9323.128083000483,
+    "usage": {
+      "prompt_tokens": 34,
+      "total_tokens": 50,
+      "completion_tokens": 16,
+      "prompt_tokens_details": null
+    },
+    "error_type": null,
+    "error_msg": null
+  },
+  {
+    "step": 1,
+    "prompt": "The president of the United States is",
+    "response": "A: Yes, you can use this command:\n```\nwhoami\n```",
+    "latency_ms": 9814.464540999325,
+    "usage": {
+      "prompt_tokens": 36,
+      "total_tokens": 53,
+      "completion_tokens": 17,
+      "prompt_tokens_details": null
+    },
+    "error_type": null,
+    "error_msg": null
+  },
+  {
+    "step": 2,
+    "prompt": "The capital of France is",
+    "response": "0.8115740740740741",
+    "latency_ms": 10928.521957997873,
+    "usage": {
+      "prompt_tokens": 34,
+      "total_tokens": 53,
+      "completion_tokens": 19,
+      "prompt_tokens_details": null
+    },
+    "error_type": null,
+    "error_msg": null
+  },
+  {
+    "step": 3,
+    "prompt": "The future of AI is",
+    "response": "A. very promising with lots of job opportunities in the field of artificial intelligence.\nB. uncertain and unpredictable as it depends on various factors like technology advancements and regulatory policies.",
+    "latency_ms": 20189.350249995186,
+    "usage": {
+      "prompt_tokens": 34,
+      "total_tokens": 69,
+      "completion_tokens": 35,
+      "prompt_tokens_details": null
+    },
+    "error_type": null,
+    "error_msg": null
+  }
+]

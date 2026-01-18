@@ -1,0 +1,3 @@
+[llm]
+temperature=0.8
+max_tokens=500
